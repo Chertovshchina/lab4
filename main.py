@@ -4,7 +4,6 @@ from pathlib import Path
 from utils.reader import read_numbers
 from utils.statistics import validate_numbers, calculate_average, find_min, find_max
 
-
 def main():
     base_dir = Path.cwd()
     config_path = base_dir / "config.json"
@@ -32,6 +31,7 @@ def main():
         logging.info(f"Успешное чтение файла '{data_file}'. Прочитано значений: {len(numbers)}")
 
         print("Измерения из файла:", numbers)
+        print("Количество значений:", len(numbers))
         print("Среднее:", calculate_average(numbers))
         print("Минимум:", find_min(numbers))
         print("Максимум:", find_max(numbers))
@@ -41,7 +41,5 @@ def main():
 
     logging.info("Завершение программы")
 
-
 if __name__ == "__main__":
     main()
-

@@ -1,6 +1,5 @@
 import logging
 
-
 def read_numbers(file_path):
     numbers = []
     try:
