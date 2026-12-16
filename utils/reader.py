@@ -1,3 +1,6 @@
+import logging
+
+
 def read_numbers(file_path):
     numbers = []
     try:
@@ -9,7 +12,11 @@ def read_numbers(file_path):
                 try:
                     numbers.append(float(clean_line))
                 except ValueError:
-                    print(f"Ошибка преобразования в строке {line_num}: '{clean_line}' не является числом")
+                    msg = f"Ошибка преобразования в строке {line_num}: '{clean_line}' не является числом"
+                    print(msg)
+                    logging.error(msg)
     except FileNotFoundError:
-        print(f"Ошибка: файл '{file_path}' не найден.")
+        msg = f"Файл '{file_path}' не найден."
+        print(f"Ошибка: {msg}")
+        logging.error(msg)
     return numbers
