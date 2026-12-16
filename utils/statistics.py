@@ -1,3 +1,8 @@
+def validate_numbers(numbers):
+    if not numbers:
+        raise ValueError("Список измерений пуст")
+
+
 def calculate_average(numbers):
     return sum(numbers) / len(numbers)
 
