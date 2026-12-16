@@ -1,3 +1,4 @@
+import json
 import logging
 from pathlib import Path
 from utils.reader import read_numbers
@@ -6,11 +7,16 @@ from utils.statistics import validate_numbers, calculate_average, find_min, find
 
 def main():
     base_dir = Path.cwd()
-    logs_dir = base_dir / "logs"
-    logs_dir.mkdir(exist_ok=True)
+    config_path = base_dir / "config.json"
+
+    with open(config_path, "r", encoding="utf-8") as config_file:
+        config = json.load(config_file)
+
+    log_file = base_dir / config["log_file"]
+    log_file.parent.mkdir(exist_ok=True)
 
     logging.basicConfig(
-        filename=logs_dir / "app.log",
+        filename=log_file,
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
         encoding="utf-8"
@@ -18,7 +24,7 @@ def main():
 
     logging.info("Запуск программы")
 
-    data_file = base_dir / "data" / "measurements.txt"
+    data_file = base_dir / config["input_file"]
     numbers = read_numbers(data_file)
 
     try:
@@ -38,3 +44,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
