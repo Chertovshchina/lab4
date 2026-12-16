@@ -6,3 +6,6 @@ print("Список чисел:", test_numbers)
 print("Среднее:", calculate_average(test_numbers))
 print("Минимум:", find_min(test_numbers))
 print("Максимум:", find_max(test_numbers))
+
+if __name__ == "__main__":
+    main()
